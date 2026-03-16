@@ -1,11 +1,15 @@
 import type { Context } from 'elysia'
 
 import { UserRepository } from "../repositories/user.repository";
+import { ValidatorRepository } from '../repositories/validator.repository';
+
 import { userService } from "../services/user.service";
+import { zodValidator } from '../services/zod.services';
 
 export class UserController {
     constructor(
-        private userRepository: UserRepository
+        private userRepository: UserRepository,
+        private validatorRepository: ValidatorRepository
     ) {}
 
     public async handle(context: Context) {
@@ -21,8 +25,7 @@ export class UserController {
                     return this.userRepository.getUserById(params.id)
                 case 'PUT': {
                     const body = context.body
-                    // TODO: add body validation and return error if no body
-                    if (!body) return null
+                    if (!this.validatorRepository.validateUserUpdateBody(body)) return null
                     return this.userRepository.updateUserById(params.id)
                 }
                 case 'DELETE':
@@ -33,7 +36,3 @@ export class UserController {
         return this.userRepository.getUsers()
     }
 }
-
-export const userController = new UserController(
-    userService
-)

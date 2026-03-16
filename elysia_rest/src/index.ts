@@ -1,6 +1,16 @@
 import { Elysia } from "elysia";
 
-import { userController } from "./controllers/user.controller";
+import { UserController } from "./controllers";
+
+import { ElysiaValidator, UserService } from "./services"
+
+const userService = new UserService()
+const validator = new ElysiaValidator()
+
+const userController = new UserController(
+    userService,
+    validator
+)
 
 const app = new Elysia()
     .get('/', (context) => console.log(context))

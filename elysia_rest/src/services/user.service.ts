@@ -1,4 +1,4 @@
-import { CONSTANTS, MsgRespose } from "../config/constants"
+import { CONSTANTS, MsgRespose } from "../utils/constants"
 import { UserEntity } from "../dto/user.dto"
 import { UserRepository } from "../repositories/user.repository"
 
@@ -16,7 +16,7 @@ export class UserService implements UserRepository {
 
     public async getUsers(): Promise<UserEntity[]> {
         return [{
-            id: 1,
+            id: "1",
             email: "john@doe.com",
             name: "Joe Doe"
         }]
